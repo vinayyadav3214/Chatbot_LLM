@@ -34,9 +34,12 @@ config1 = {"configurable": {"thread_id": "1"}}
 
 initial_prompt = "tell me about india"
 
-final_state = workflow.invoke(
+for message_chunk, metadata in workflow.stream(
     {"messages": [HumanMessage(content=initial_prompt)]},
-    config=config1
-)
+    config=config1,
+    stream_mode="messages"
+):
 
-print(final_state)
+    if message_chunk.content:
+        print(message_chunk.content, end="", flush=True)
+
